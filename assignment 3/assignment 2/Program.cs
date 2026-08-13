@@ -9,7 +9,7 @@ builder.Services.AddSingleton<assignment_2.Repository.IProductRepository, assign
 builder.Services.AddSingleton<assignment_2.Services.IProductService, assignment_2.Services.ProductService>();
 
 var app = builder.Build();
-app.UseMiddleware<assignment_2.Middleware.GlobalExceptionMiddleware>();
+app.UseMiddleware<assignment_2.Middleware.GlobalException>();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
