@@ -1,6 +1,0 @@
-@assignment4_HostAddress = http://localhost:5241
-
-GET {{assignment4_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
