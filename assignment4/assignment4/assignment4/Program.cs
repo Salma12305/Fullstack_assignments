@@ -1,4 +1,7 @@
 using Asp.Versioning;
+using assignment4.Repositories;
+using assignment4.Services;
+using assignment4.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -31,7 +34,7 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
-
+app.UseMiddleware<Sunset>();
 app.UseHttpsRedirection();
 
 app.UseAuthorization();

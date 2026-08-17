@@ -8,12 +8,12 @@ namespace assignment4.Controllers
 
     [ApiController]
     [ApiVersion("2.0")]
-    [Route("/api/{version:apiVersion}/product")]
+    [Route("/api/v{version:apiVersion}/product")]
     public class TaskV2Controller : ControllerBase
     {
-        private readonly Taskv2Services _taskv2Services;
+        private readonly ITaskv2Services _taskv2Services;
 
-        public TaskV2Controller(Taskv2Services taskv2Services)
+        public TaskV2Controller(ITaskv2Services taskv2Services)
         {
             _taskv2Services = taskv2Services;
         }
@@ -27,7 +27,7 @@ namespace assignment4.Controllers
         [HttpGet("{id}")]
         public IActionResult GetProductById(int id)
         {
-            var product = _taskv2Services.Get(id);
+            var product = _taskv2Services.GetById(id);
             if (product == null)
             {
                 return NotFound();

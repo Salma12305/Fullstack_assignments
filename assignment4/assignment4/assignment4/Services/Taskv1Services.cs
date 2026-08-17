@@ -15,10 +15,9 @@ namespace assignment4.Services
         {
             return _taskv1Repo.GetAll();
         }
-        public TaskV1 Get(int id)
+        public TaskV1? GetById(int id)
         {
             return _taskv1Repo.GetById(id);
-
         }
         public TaskV1 Add(TaskV1 task)
         {
